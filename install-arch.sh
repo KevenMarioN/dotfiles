@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Arch Linux installation script (pacman-based)
+# Arch Linux installation script (pacman + homebrew)
 # Use at your own risk!
 
 # Functions for printing legible colored messages.
@@ -38,43 +38,62 @@ sudo pacman -S --needed --noconfirm \
   base-devel git openssl bzip2 readline sqlite \
   llvm gettext tk tcl gdbm xz cmake ninja pkg-config \
   libtool autoconf automake curl wget xclip python \
-  aria2 p7zip lz4 unzip --noconfirm
+  unzip --noconfirm
 
 loginfo "Installing applications from official repos..."
 sudo pacman -S --needed --noconfirm \
-  bat cmake ffmpeg fzf htop nano sqlite tmux tree \
-  wget vim zoxide ripgrep neovim fastfetch \
-  ttf-jetbrains-mono --noconfirm
+  ffmpeg nano sqlite tmux tree wget vim dbeaver --noconfirm
 
-# Install eza from extra repo (or AUR if not available)
-if ! command -v eza &>/dev/null; then
-  loginfo "Installing eza..."
-  sudo pacman -S --needed --noconfirm eza 2>/dev/null || {
-    loginfo "eza not in repos, will be installed via AUR..."
-  }
+# --- Homebrew ---
+if ! command -v brew &>/dev/null; then
+  loginfo "Installing Homebrew..."
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+else
+  loginfo "Homebrew is already installed..."
 fi
 
-# Install JetBrains Nerd Font (from extra repo)
-if ! pacman -Qs "jetbrains-mono-nerd" &>/dev/null; then
-  loginfo "Installing JetBrains Nerd Font..."
-  sudo pacman -S --needed --noconfirm ttf-jetbrains-mono-nerd
-fi
+loginfo "Configuring Homebrew PATH..."
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
-# --- Install yay (AUR helper) ---
-if ! command -v yay &>/dev/null; then
-  loginfo "Installing yay (AUR helper)..."
-  git clone https://aur.archlinux.org/yay.git ~/yay
-  cd ~/yay
+for SHELLRC in "$HOME/.zshrc" "$HOME/.bashrc"; do
+  if [ -f "$SHELLRC" ]; then
+    if ! grep -q 'brew shellenv' "$SHELLRC"; then
+      loginfo "Adding brew shellenv to $SHELLRC..."
+      echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"' >> "$SHELLRC"
+    fi
+  fi
+done
+
+loginfo "Updating Homebrew..."
+brew update
+
+# --- Brew formulas (CLIs) ---
+loginfo "Installing CLI tools via Homebrew..."
+brew install bat eza fzf htop ripgrep zoxide fastfetch \
+  starship aria2 p7zip lz4 neovim lazygit lazydocker
+
+# --- Brew casks (GUI apps and fonts) ---
+loginfo "Installing GUI apps and fonts via Homebrew..."
+brew install --cask \
+  bruno beekeeper-studio font-jetbrains-mono-nerd-font
+
+# --- AUR Packages (via paru, fallback to yay) ---
+if command -v paru &>/dev/null; then
+  AUR_HELPER="paru"
+elif command -v yay &>/dev/null; then
+  AUR_HELPER="yay"
+else
+  loginfo "Installing paru (AUR helper)..."
+  git clone https://aur.archlinux.org/paru.git ~/paru
+  cd ~/paru
   makepkg -si --noconfirm
   cd ~
-  rm -rf ~/yay
-else
-  loginfo "yay is already installed..."
+  rm -rf ~/paru
+  AUR_HELPER="paru"
 fi
 
-# --- AUR Packages ---
-loginfo "Installing AUR packages..."
-yay -S --needed --noconfirm eza-git 2>/dev/null || true
+loginfo "Installing AUR packages with $AUR_HELPER..."
+"$AUR_HELPER" -S --needed --noconfirm visual-studio-code-bin
 
 if ! command -v zsh &>/dev/null; then
   loginfo "Installing ZSH..."
@@ -84,20 +103,13 @@ else
   loginfo "ZSH is already installed..."
 fi
 
-# if ! command -v ghostty &>/dev/null; then
-#   loginfo "Installing Ghostty..."
-#   yay -S --needed --noconfirm ghostty-git
-# else
-#   loginfo "Ghostty is already installed..."
-# fi
-
 if ! command -v docker &>/dev/null; then
   loginfo "Installing Docker..."
   sudo pacman -S --needed --noconfirm docker docker-compose docker-buildx
-  
+
   sudo systemctl enable --now docker.service
   sudo systemctl enable --now containerd.service
-  
+
   sudo groupadd docker 2>/dev/null || true
   sudo usermod -aG docker $USER
   loginfo "Docker installed. You may need to logout/login for group changes."
@@ -105,11 +117,11 @@ else
   loginfo "Docker is already installed..."
 fi
 
-if ! command -v bruno &>/dev/null; then
-  loginfo "Installing Bruno..."
-  yay -S --needed --noconfirm bruno-bin
+if ! command -v podman &>/dev/null; then
+  loginfo "Installing Podman CLI..."
+  sudo pacman -S --needed --noconfirm podman
 else
-  loginfo "Bruno is already installed..."
+  loginfo "Podman CLI is already installed..."
 fi
 
 # --- Zsh e Oh My Zsh ---
@@ -136,13 +148,6 @@ if [ ! -d "${ZSH_CUSTOM}/plugins/zsh-bat" ]; then
   git clone https://github.com/fdellwing/zsh-bat.git "$ZSH_CUSTOM/plugins/zsh-bat"
 fi
 
-if ! command -v starship >/dev/null 2>&1; then
-  loginfo "Installing Starship..."
-  curl -sS https://starship.rs/install.sh | sh
-else
-  loginfo "Starship is already installed"
-fi
-
 # --- Neovim with Lazy.nvim ---
 loginfo "Configuring Neovim and Lazy.nvim..."
 LAZY_PATH="$HOME/.local/share/nvim/lazy/lazy.nvim"
@@ -157,7 +162,7 @@ if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
   git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
 fi
 
-# --- ASDF ---
+# --- ASDF (languages only; CLIs are handled by Homebrew) ---
 if ! command -v asdf &>/dev/null; then
   loginfo "Installing ASDF..."
 
@@ -238,10 +243,6 @@ if ! command -v asdf &>/dev/null; then
   install_tool "nodejs" "latest"
   install_tool "rust" "latest"
   install_tool "python" "latest"
-
-  loginfo "\n🐳 Installing DevOps Tools..."
-  install_tool "lazygit" "latest" "https://github.com/nklmilojevic/asdf-lazygit.git"
-  install_tool "lazydocker" "latest" "https://github.com/comdotlinux/asdf-lazydocker.git"
 
   loginfo "\n🎉 FULL SETUP COMPLETE!"
   logerror "⚠️  Remember to add the following to your .zshrc or .bashrc if not already done:"
