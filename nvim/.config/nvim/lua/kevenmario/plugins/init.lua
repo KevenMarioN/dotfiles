@@ -19,6 +19,7 @@ vim.pack.add({
 	{ src = gh("nvim-mini/mini.pairs") },
 	{ src = gh("craftzdog/mini.diff"), version = "feat/grouping" },
 	{ src = gh("saghen/blink.cmp"), version = vim.version.range("^1") },
+	{ src = gh("rafamadriz/friendly-snippets") }, -- snippets em formato VSCode (go, ts, lua, ...)
 	{ src = gh("folke/todo-comments.nvim") },
 	{ src = gh("lewis6991/gitsigns.nvim") },
 	{ src = gh("linrongbin16/gitlinker.nvim") },
@@ -28,6 +29,8 @@ vim.pack.add({
 	{ src = gh("mason-org/mason.nvim") },
 	{ src = gh("WhoIsSethDaniel/mason-tool-installer.nvim") },
 	{ src = gh("mfussenegger/nvim-lint") },
+	-- Tmux navigator: C-h/j/k/l seamless entre splits nvim <-> tmux
+	{ src = gh("christoomey/vim-tmux-navigator") },
 	-- Util
 	{ src = gh("stevearc/oil.nvim") },
 	{ src = gh("zbirenbaum/copilot.lua") },

@@ -56,6 +56,15 @@ require("blink.cmp").setup({
 	keymap = {
 		preset = "enter",
 		["c-y"] = { "select_and_accept" },
+		-- Jump entre placeholders de snippet ($1, $2, ...)
+		["<Tab>"] = {
+			"snippet_forward",
+			"fallback",
+		},
+		["<S-Tab>"] = {
+			"snippet_backward",
+			"fallback",
+		},
 	},
 
 	appearance = {

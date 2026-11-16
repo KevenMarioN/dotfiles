@@ -1,23 +1,26 @@
 gui:
   theme:
+    # Espelha o tema que o snacks.nvim gera para o lazygit dentro do nvim
+    # (~/.cache/nvim/lazygit-theme.yml), derivado do gruvbox com
+    # activeBorderColor = WarningMsg (#fb4934).
     activeBorderColor:
-      - "#fabd2f" # Gruvbox Yellow (Foco principal)
+      - "#fb4934" # vermelho gruvbox (WarningMsg) — igual ao do nvim
       - bold
     inactiveBorderColor:
-      - "#504945" # Gruvbox Gray (Borda inativa discreta)
+      - "#ebdbb2" # cream — igual FloatBorder no gruvbox transparente
     optionsTextColor:
-      - "#83a598" # Gruvbox Blue (Atalhos)
+      - "#b8bb26" # verde (Function)
     selectedLineBgColor:
-      - "#3c3836" # Fundo da linha selecionada (Cinza suave)
+      - "#665c54" # cinza (Visual)
     selectedRangeBgColor:
-      - "#3c3836"
+      - "#665c54"
     cherryPickedCommitBgColor:
-      - "#b8bb26" # Gruvbox Green
+      - "#83a598" # azul (Identifier)
     cherryPickedCommitFgColor:
-      - "#282828" # Contraste escuro
+      - "#b8bb26" # verde (Function)
     unstagedChangesColor:
-      - "#fb4934" # Gruvbox Red (Para arquivos modificados/não stageados)
+      - "#fb4934" # vermelho (DiagnosticError)
     defaultFgColor:
-      - "#ebdbb2" # Cream (Cor do texto padrão)
+      - "#ebdbb2" # cream (Normal)
     searchingActiveBorderColor:
-      - "#fe8019" # Gruvbox Orange (Quando estiver buscando algo)
+      - "bold"

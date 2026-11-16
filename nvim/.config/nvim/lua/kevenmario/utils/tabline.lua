@@ -8,12 +8,26 @@ local TRUNCATE_TO = 17
 
 ---Setup highlight groups for the tabline
 function M.setup()
-	local ok, colors_mod = pcall(require, "solarized-osaka.colors")
-	if not ok then
-		vim.notify("tabline: solarized-osaka.colors not found", vim.log.levels.WARN)
-		return
+	local ok, gruvbox = pcall(require, "gruvbox")
+	local colors
+	if ok and gruvbox.palette then
+		-- gruvbox.nvim palette
+		local p = gruvbox.palette
+		colors = {
+			yellow = p.bright_yellow,
+			base4 = p.light1,
+			base0 = p.light1,
+			base02 = p.dark1,
+		}
+	else
+		-- Fallback: hardcoded gruvbox colors
+		colors = {
+			yellow = "#fabd2f",
+			base4 = "#ebdbb2",
+			base0 = "#ebdbb2",
+			base02 = "#3c3836",
+		}
 	end
-	local colors = colors_mod.setup()
 
 	-- Active tab: yellow background, white text
 	vim.api.nvim_set_hl(0, "TabLineActive", {

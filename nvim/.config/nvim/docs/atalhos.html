@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⌨️ Atalhos — Kevenmario NVim</title>
+<style>
+	:root {
+		--bg: #282828;
+		--bg0-hard: #1d2021;
+		--bg0-soft: #32302f;
+		--bg1: #3c3836;
+		--bg2: #504945;
+		--fg: #ebdbb2;
+		--fg2: #d5c4a1;
+		--fg3: #bdae93;
+		--gray: #928374;
+		--red: #fb4934;
+		--orange: #fe8019;
+		--yellow: #fabd2f;
+		--green: #b8bb26;
+		--aqua: #8ec07c;
+		--blue: #83a598;
+		--purple: #d3869b;
+	}
+	* { margin: 0; padding: 0; box-sizing: border-box; }
+
+	body {
+		background: var(--bg);
+		background-image:
+			radial-gradient(ellipse 80% 50% at 50% -10%, rgba(254, 128, 25, 0.06), transparent),
+			linear-gradient(rgba(40, 40, 40, 0.95), rgba(40, 40, 40, 0.95));
+		color: var(--fg2);
+		font-family: ui-monospace, "JetBrains Mono", "Fira Code", "Cascadia Code", Menlo, monospace;
+		font-size: 15px;
+		line-height: 1.6;
+		min-height: 100vh;
+		padding: 2.5rem 1.25rem 5rem;
+	}
+	.wrap { max-width: 1150px; margin: 0 auto; }
+
+	/* ================= HEADER ================= */
+	header { text-align: center; margin-bottom: 3rem; }
+	.logo {
+		display: inline-flex; align-items: center; gap: .8rem;
+	}
+	.logo svg.mark { width: 44px; height: 44px; filter: drop-shadow(0 4px 12px rgba(254,128,25,.25)); }
+	header h1 {
+		font-size: 2.2rem; font-weight: 800; letter-spacing: -.03em;
+		color: var(--fg);
+		background: linear-gradient(120deg, var(--orange), var(--yellow) 40%, var(--aqua) 80%);
+		-webkit-background-clip: text; background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+	header .sub {
+		margin-top: .4rem; color: var(--gray); font-size: .95rem;
+	}
+	.stats {
+		display: inline-flex; gap: .6rem; margin-top: 1.4rem;
+		background: var(--bg0-soft); border: 1px solid var(--bg1);
+		padding: .35rem 1rem; border-radius: 99px;
+	}
+	.stats span { font-size: .78rem; color: var(--gray); display: inline-flex; align-items: center; gap: .4rem; }
+	.stats b { color: var(--yellow); font-size: .9rem; }
+	.stats .dot { width: 7px; height: 7px; border-radius: 99px; display: inline-block; }
+
+	/* ================= SEARCH ================= */
+	.search-wrap { max-width: 560px; margin: 0 auto 3.25rem; position: relative; }
+	.search {
+		display: flex; align-items: center; gap: .8rem;
+		background: var(--bg0-soft); border: 1px solid var(--bg1);
+		border-radius: 14px; padding: .8rem 1.2rem;
+		box-shadow: 0 8px 24px rgba(0,0,0,.25);
+		transition: border-color .25s, box-shadow .25s;
+	}
+	.search:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(254,128,25,.15), 0 8px 24px rgba(0,0,0,.3); }
+	.search svg { width: 18px; height: 18px; color: var(--gray); flex: none; }
+	.search input {
+		flex: 1; background: none; border: none; outline: none;
+		color: var(--fg); font: inherit; font-size: .95rem;
+	}
+	.search input::placeholder { color: var(--gray); }
+	.search .kbd-hint { flex: none; font-size: .65rem; color: var(--gray); opacity: .7; }
+	.no-results {
+		display: none; text-align: center; margin: 4rem 0;
+		color: var(--gray); font-size: 1rem;
+	}
+	.no-results svg { width: 48px; height: 48px; margin-bottom: 1rem; opacity: .5; }
+
+	/* ================= SECTIONS ================= */
+	section { margin-bottom: 3.2rem; scroll-margin-top: 1.5rem; }
+	.sec-head {
+		display: flex; align-items: center; gap: .85rem;
+		margin-bottom: 1.3rem;
+	}
+	.sec-icon {
+		display: inline-flex; align-items: center; justify-content: center;
+		width: 40px; height: 40px; border-radius: 12px; flex: none;
+		background: color-mix(in srgb, var(--accent) 14%, var(--bg0-soft));
+		border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--bg1));
+	}
+	.sec-icon svg { width: 21px; height: 21px; }
+	.sec-head h2 {
+		font-size: 1.2rem; font-weight: 800; letter-spacing: -.02em;
+		color: var(--fg);
+	}
+	.sec-head .count {
+		font-size: .7rem; color: var(--gray);
+		background: var(--bg1); padding: .1rem .55rem; border-radius: 99px;
+	}
+	.tool-badge {
+		margin-left: auto;
+		font-size: .68rem; font-weight: 800; color: var(--bg);
+		padding: .18rem .7rem; border-radius: 99px;
+		text-transform: uppercase; letter-spacing: .08em;
+		background: var(--accent);
+		box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 40%, transparent);
+	}
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+		gap: .8rem;
+	}
+
+	/* ================= CARDS ================= */
+	.card {
+		display: flex; align-items: center; gap: 1rem;
+		background: var(--bg0-soft);
+		border: 1px solid var(--bg1);
+		border-left: 3px solid var(--accent);
+		border-radius: 13px;
+		padding: .75rem 1.05rem;
+		transition: transform .18s ease, background .18s, border-color .18s, box-shadow .18s;
+		cursor: default;
+	}
+	.card:hover {
+		transform: translateY(-3px);
+		background: var(--bg1);
+		border-color: var(--bg2);
+		box-shadow: 0 8px 20px rgba(0,0,0,.35);
+	}
+	.card.match { border-color: var(--accent); }
+	.card.hidden { display: none; }
+	.keys { display: flex; gap: .35rem; flex-wrap: wrap; flex: none; }
+	kbd {
+		display: inline-block; padding: .22rem .6rem;
+		background: linear-gradient(180deg, var(--bg2) 0%, var(--bg1) 100%);
+		border: 1px solid var(--bg2);
+		border-bottom-width: 3px;
+		border-radius: 8px;
+		color: var(--fg);
+		font: inherit; font-size: .8rem; font-weight: 700;
+		box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 2px 0 rgba(0,0,0,.3);
+		min-width: 1.9em; text-align: center;
+		white-space: nowrap;
+	}
+	kbd .mod {
+		background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 60%, var(--yellow)));
+		-webkit-background-clip: text; background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+	kbd.pressed { transform: translateY(2px); border-bottom-width: 1px; }
+	.desc { font-size: .87rem; color: var(--fg2); }
+	.desc .tool-sub {
+		display: block; font-size: .7rem; color: var(--gray); margin-top: .15rem;
+	}
+	.mode-pill {
+		margin-left: auto; flex: none;
+		font-size: .6rem; font-weight: 800; color: var(--bg);
+		background: color-mix(in srgb, var(--accent) 60%, var(--gray));
+		padding: .12rem .5rem; border-radius: 99px;
+		text-transform: uppercase; letter-spacing: .06em;
+	}
+
+	/* ================= GO PIPELINE ================= */
+	.go-panel {
+		background: linear-gradient(135deg, rgba(142,192,124,.07), rgba(131,165,152,.04));
+		border: 1px solid color-mix(in srgb, var(--aqua) 25%, var(--bg1));
+		border-left: 3px solid var(--aqua);
+		border-radius: 16px; padding: 1.5rem 1.6rem;
+		margin-bottom: 3.2rem;
+		box-shadow: 0 10px 30px rgba(0,0,0,.25);
+	}
+	.go-panel h2 {
+		font-size: 1.15rem; font-weight: 800; color: var(--fg);
+		display: flex; align-items: center; gap: .65rem; margin-bottom: 1rem;
+	}
+	.go-panel h2 svg { width: 22px; height: 22px; }
+	.go-panel h2 .live {
+		margin-left: auto; font-size: .62rem; font-weight: 800;
+		color: var(--aqua); text-transform: uppercase; letter-spacing: .1em;
+		display: inline-flex; align-items: center; gap: .4rem;
+	}
+	.go-panel h2 .live::before {
+		content: ""; width: 8px; height: 8px; border-radius: 99px;
+		background: var(--green);
+		box-shadow: 0 0 0 0 rgba(184,187,38,.7);
+		animation: pulse 2s infinite;
+	}
+	@keyframes pulse {
+		0% { box-shadow: 0 0 0 0 rgba(184,187,38,.5); }
+		70% { box-shadow: 0 0 0 9px rgba(184,187,38,0); }
+		100% { box-shadow: 0 0 0 0 rgba(184,187,38,0); }
+	}
+	.go-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: .9rem; }
+	.go-item {
+		background: var(--bg0-soft); border: 1px solid var(--bg1);
+		border-radius: 12px; padding: .85rem 1rem;
+		transition: transform .18s, border-color .18s;
+	}
+	.go-item:hover { transform: translateY(-2px); border-color: var(--aqua); }
+	.go-item .go-head {
+		display: flex; align-items: center; gap: .5rem; margin-bottom: .3rem;
+	}
+	.go-item strong { color: var(--aqua); font-size: .92rem; }
+	.go-item .src {
+		margin-left: auto; font-size: .62rem; color: var(--bg); font-weight: 800;
+		background: var(--blue); padding: .08rem .5rem; border-radius: 99px;
+		text-transform: uppercase;
+	}
+	.go-item p { font-size: .8rem; color: var(--fg3); }
+
+	/* ================= FLOW ================= */
+	.flow {
+		background: var(--bg0-hard); border: 1px solid var(--bg1);
+		border-radius: 16px; padding: 1.5rem 1.6rem;
+	}
+	.flow h2 {
+		font-size: 1.1rem; font-weight: 800; color: var(--fg);
+		display: flex; align-items: center; gap: .65rem; margin-bottom: 1.15rem;
+	}
+	.flow h2 svg { width: 19px; height: 19px; }
+	.flow-grid {
+		display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 1.2rem;
+	}
+	.flow-item {
+		background: var(--bg0-soft); border: 1px solid var(--bg1);
+		border-radius: 12px; padding: 1rem 1.1rem;
+		transition: transform .18s, border-color .18s;
+	}
+	.flow-item:hover { transform: translateY(-2px); border-color: var(--orange); }
+	.flow-item strong {
+		display: flex; align-items: center; gap: .5rem;
+		color: var(--orange); font-size: .78rem; font-weight: 800;
+		text-transform: uppercase; letter-spacing: .07em; margin-bottom: .5rem;
+	}
+	.flow-item p { font-size: .84rem; color: var(--fg2); line-height: 2; }
+	.flow-item p kbd { font-size: .74rem; }
+
+	/* ================= WORKFLOWS ================= */
+	.wf-panel {
+		background: var(--bg0-hard); border: 1px solid var(--bg1);
+		border-radius: 16px; padding: 1.5rem 1.6rem;
+		margin-bottom: 1.4rem;
+	}
+	.wf-panel > h2 {
+		font-size: 1.1rem; font-weight: 800; color: var(--fg);
+		display: flex; align-items: center; gap: .65rem; margin-bottom: .5rem;
+	}
+	.wf-panel > h2 svg { width: 19px; height: 19px; }
+	.wf-panel > .wf-sub {
+		font-size: .82rem; color: var(--gray); margin-bottom: 1.3rem;
+	}
+	.wf {
+		background: var(--bg0-soft); border: 1px solid var(--bg1);
+		border-left: 3px solid var(--wf-accent, var(--orange));
+		border-radius: 13px; padding: 1.15rem 1.25rem; margin-bottom: 1rem;
+		transition: transform .18s, border-color .18s;
+	}
+	.wf:hover { transform: translateY(-2px); border-color: var(--wf-accent, var(--orange)); }
+	.wf h3 {
+		font-size: .95rem; font-weight: 800; color: var(--fg);
+		display: flex; align-items: center; gap: .55rem; flex-wrap: wrap;
+		margin-bottom: .35rem;
+	}
+	.wf h3 .wf-tag {
+		font-size: .6rem; font-weight: 800; color: var(--bg);
+		background: var(--wf-accent, var(--orange));
+		padding: .1rem .5rem; border-radius: 99px;
+		text-transform: uppercase; letter-spacing: .07em;
+	}
+	.wf p { font-size: .84rem; color: var(--fg3); margin-bottom: .65rem; }
+	.wf ol {
+		list-style: none; counter-reset: wf;
+		display: grid; gap: .55rem;
+	}
+	.wf ol li {
+		counter-increment: wf;
+		font-size: .83rem; color: var(--fg2);
+		display: flex; gap: .6rem; align-items: baseline;
+		line-height: 1.9;
+	}
+	.wf ol li::before {
+		content: counter(wf);
+		flex: none; width: 1.35rem; height: 1.35rem;
+		display: inline-flex; align-items: center; justify-content: center;
+		background: color-mix(in srgb, var(--wf-accent, var(--orange)) 22%, var(--bg1));
+		color: var(--wf-accent, var(--orange));
+		border-radius: 99px; font-size: .68rem; font-weight: 800;
+		transform: translateY(.2rem);
+	}
+	.wf ol li kbd { font-size: .74rem; }
+	.wf .tip {
+		margin-top: .8rem; font-size: .76rem; color: var(--gray);
+		background: color-mix(in srgb, var(--wf-accent, var(--orange)) 7%, var(--bg));
+		border: 1px dashed color-mix(in srgb, var(--wf-accent, var(--orange)) 35%, var(--bg1));
+		padding: .55rem .8rem; border-radius: 9px;
+	}
+	.wf .tip b { color: var(--wf-accent, var(--orange)); }
+	.wf .tip kbd { font-size: .7rem; }
+	.wf-go    { --wf-accent: var(--aqua); }
+	.wf-ts    { --wf-accent: var(--blue); }
+	.wf-git   { --wf-accent: var(--orange); }
+	.wf-oil   { --wf-accent: var(--yellow); }
+	.wf-vim   { --wf-accent: var(--green); }
+	.wf-gener { --wf-accent: var(--purple); }
+
+	footer {
+		text-align: center; margin-top: 3.5rem;
+		color: var(--gray); font-size: .75rem;
+	}
+	footer code {
+		color: var(--fg3); background: var(--bg1);
+		padding: .12rem .45rem; border-radius: 6px; font-size: .72rem;
+	}
+
+	/* accent per-section */
+	.s-pickers { --accent: var(--blue); }
+	.s-lsp     { --accent: var(--aqua); }
+	.s-git     { --accent: var(--orange); }
+	.s-diff    { --accent: var(--purple); }
+	.s-files   { --accent: var(--yellow); }
+	.s-edit    { --accent: var(--green); }
+	.s-win     { --accent: var(--red); }
+	.s-util    { --accent: var(--fg3); }
+	.s-cmp     { --accent: var(--purple); }
+
+	@media (max-width: 640px) {
+		body { padding: 1.5rem 1rem 3rem; }
+		header h1 { font-size: 1.6rem; }
+		.tool-badge { display: none; }
+		.card { flex-direction: column; align-items: flex-start; gap: .55rem; }
+		.mode-pill { margin-left: 0; }
+	}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+	<span class="logo">
+		<svg class="mark" viewBox="0 0 48 48" fill="none">
+			<rect x="4" y="14" width="8" height="8" rx="2" fill="#83a598"/>
+			<rect x="14" y="14" width="8" height="8" rx="2" fill="#fabd2f"/>
+			<rect x="24" y="14" width="8" height="8" rx="2" fill="#fe8019"/>
+			<rect x="34" y="14" width="8" height="8" rx="2" fill="#b8bb26"/>
+			<rect x="4" y="26" width="8" height="8" rx="2" fill="#8ec07c"/>
+			<rect x="14" y="26" width="18" height="8" rx="2" fill="#d3869b"/>
+			<rect x="34" y="26" width="8" height="8" rx="2" fill="#fb4934"/>
+			<path d="M14 40h30M24 38l-4 2 4 2" stroke="#928374" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+		</svg>
+		<h1>Kevenmario · NVim</h1>
+	</span>
+	<p class="sub">Mapa completo de atalhos da sua config — use a busca para filtrar ⤵</p>
+	<div class="stats">
+		<span><b id="count-total">0</b> atalhos</span>
+		<span>·</span>
+		<span><span class="dot" style="background:var(--blue)"></span>Snacks</span>
+		<span><span class="dot" style="background:var(--aqua)"></span>LSP</span>
+		<span><span class="dot" style="background:var(--orange)"></span>Git</span>
+		<span><span class="dot" style="background:var(--purple)"></span>Diff</span>
+	</div>
+</header>
+
+<div class="search-wrap">
+	<div class="search">
+		<svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+		<input type="text" id="search" placeholder="Buscar atalho… (ex: blame, rename, grep, golangci)">
+		<span class="kbd-hint">ESC limpa</span>
+	</div>
+</div>
+
+<div class="no-results" id="no-results">
+	<div>
+		<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M9 10.5c0-1 .8-1.7 1.8-1.5.7.1 1.2.8 1.2 1.5 0 1.3-1.5 1.5-1.5 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="11.7" cy="16.6" r=".5" fill="currentColor"/></svg>
+	</div>
+	Nenhum atalho encontrado. Tente outro termo.
+</div>
+
+<div id="content"></div>
+
+<!-- ================= GO PIPELINE ================= -->
+<div class="go-panel">
+	<h2>
+		<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#8ec07c" stroke-width="2"/><path d="M9.5 8v8M9.5 12h5.5M12 8v.01M12 16v.01" stroke="#8ec07c" stroke-width="2" stroke-linecap="round"/><path d="M14.8 8.5c-2 0-3.4 2-2.4 3.8.6 1.1 2 1.5 3.1.9" stroke="#8ec07c" stroke-width="2" stroke-linecap="round"/></svg>
+		Pipeline Go — tudo ativo
+		<span class="live">live</span>
+	</h2>
+	<div class="go-list">
+		<div class="go-item">
+			<div class="go-head"><strong>gopls</strong><span class="src">Mason</span></div>
+			<p>LSP completo: autocomplete, <code>gd</code>, hover, rename, references. Ligado via <code>vim.lsp.enable</code>.</p>
+		</div>
+		<div class="go-item">
+			<div class="go-head"><strong>goimports + gofmt</strong><span class="src">asdf</span></div>
+			<p>Formatação e imports automáticos com <code>&lt;leader&gt;f</code> (conform.nvim).</p>
+		</div>
+		<div class="go-item">
+			<div class="go-head"><strong>golangci-lint</strong><span class="src">Mason</span></div>
+			<p>Lint assíncrono ao salvar / entrar no buffer / sair do insert. Respeita <code>.golangci.yml</code> do projeto.</p>
+		</div>
+		<div class="go-item">
+			<div class="go-head"><strong>treesitter · go</strong><span class="src">parser</span></div>
+			<p>Highlight de sintaxe real, indentação e textobjects nativos.</p>
+		</div>
+	</div>
+</div>
+
+<!-- ================= WORKFLOWS ================= -->
+<div class="wf-panel">
+	<h2>
+		<svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13h6L11 22l8.5-11h-6L13 2z" stroke="#fe8019" stroke-width="2" stroke-linejoin="round"/></svg>
+		Fluxos reais de trabalho
+	</h2>
+	<p class="wf-sub">
+		Cenários do dia a dia usando essa config. Atalhos com <kbd>LDR</kbd> = <code>&lt;leader&gt;</code> (tecla vírgula <kbd>,</kbd>).
+		Inclui atalhos nativos do Vim que aceleram tudo.
+	</p>
+
+	<!-- ============ OIL: gerenciar arquivos/pastas ============ -->
+	<div class="wf wf-oil">
+		<h3>
+			<svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M3 7a2 2 0 012-2h4l2 2.5h8a2 2 0 012 2V17a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+			Criar pastas, arquivos e renomear (oil.nvim)
+			<span class="wf-tag">menu de arquivos</span>
+		</h3>
+		<p>O oil transforma o diretório num buffer editável — você cria/move/apaga arquivos como se fosse editar texto. É o "menu" de gerenciar arquivos.</p>
+		<ol>
+			<li><kbd>sf</kbd> abrir o explorer (janela flutuante com preview)</li>
+			<li>Digite o nome do novo arquivo/pasta na linha vazia: <kbd>main.go</kbd> ou <kbd>cmd/</kbd> (barra cria pasta)</li>
+			<li><kbd>:w</kbd> ou <kbd>Enter</kbd> — o oil cria tudo de uma vez (aceita múltiplos: <kbd>a.go</kbd><kbd>b/</kbd><kbd>c.md</kbd> em linhas diferentes)</li>
+			<li>Renomear: edite o nome na linha e salve. Mover: corte <kbd>dd</kbd> na linha, cole <kbd>p</kbd> em outro diretório</li>
+			<li>Apagar: <kbd>dd</kbd> na linha e salve. Preview de arquivo com cursor em cima <kbd>p</kbd></li>
+			<li>Navegar: <kbd>-</kbd> sobe um diretório · <kbd>h</kbd> volta pro pai · <kbd>q</kbd> fecha o explorer</li>
+		</ol>
+		<div class="tip"><b>Dica ninja:</b> tudo é buffer de texto — <kbd>%</kbd> + <kbd>c</kbd> renomeia vários arquivos de uma vez com regex, ou <kbd>Ctrl-v</kbd> seleciona colunas pra editar em bloco. Salvar aplica em lote.</div>
+	</div>
+
+	<!-- ============ GO: fluxo completo ============ -->
+	<div class="wf wf-go">
+		<h3>
+			<svg viewBox="0 0 24 24" width="16" height="16" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M9.5 8v8M9.5 12h5.5M12 8v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+			Desenvolvedor Go — do zero ao commit
+			<span class="wf-tag">gopls + goimports + golangci-lint</span>
+		</h3>
+		<p>Começar um projeto Go novo, codar com LSP + snippets e terminar limpo.</p>
+		<ol>
+			<li><kbd>sf</kbd> + digitar <kbd>main.go</kbd> + <kbd>:w</kbd> — criar o arquivo pelo oil</li>
+			<li>No insert, digitar <kbd>main</kbd> → aparecerá o snippet "package main and main function" (<kbd>C-y</kbd> aceita, <kbd>Tab</kbd> pula placeholders)</li>
+			<li><kbd>im</kbd> snippet de import · <kbd>co</kbd> const · <kbd>func</kbd> função — todos com jump <kbd>Tab</kbd>/<kbd>S-Tab</kbd></li>
+			<li>Autocomplete do gopls aparece sozinho; <kbd>K</kbd> doc da função; <kbd>gd</kbd> pula pra definição; <kbd>Ctrl-o</kbd> (nativo) volta pro ponto anterior</li>
+			<li><kbd>LDR</kbd><kbd>f</kbd> formata e arruma imports (goimports) — pode abusar, é idempotente</li>
+			<li><kbd>:w</kbd> salva → golangci-lint roda automático → <kbd>;e</kbd> lista os diagnósticos, <kbd>Ctrl-j</kbd> pula pro próximo erro</li>
+			<li><kbd>LDR</kbd><kbd>ca</kbd> code action: "quick fix" do gopls (ex: criar método da interface)</li>
+			<li>Testar: <kbd>;r</kbd> grep por <code>TestXxx</code> · terminal <kbd>:term</kbd> roda <code>go test ./...</code></li>
+			<li><kbd>;g</kbd> lazygit flutuante → stage/commit/push sem sair do editor</li>
+		</ol>
+		<div class="tip"><b>Go nativo que salva vidas:</b> <kbd>gf</kbd> abre o arquivo no path sob o cursor · <kbd>Ctrl-]</kbd> vai à definiência via tags · <kbd>]</kbd><kbd>p</kbd> cola ajustando indent · <kbd>ciw</kbd> troca a palavra inteira · <kbd>%</kbd> pula pro bracket par · <kbd>saa</kbd>/<kbd>sib</kbd> árvores de brackets</div>
+	</div>
+
+	<!-- ============ TS: fluxo completo ============ -->
+	<div class="wf wf-ts">
+		<h3>
+			<svg viewBox="0 0 24 24" width="16" height="16" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/><text x="12" y="16.5" font-size="10" font-weight="800" fill="currentColor" text-anchor="middle" font-family="monospace">TS</text></svg>
+			Desenvolvedor TypeScript — refatorando um componente
+			<span class="wf-tag">vtsls + oxfmt + oxlint</span>
+		</h3>
+		<p>Refatorar um componente React/TS: renomear props, extrair, ver usages, formatar, subir pro branch.</p>
+		<ol>
+			<li><kbd>;f</kbd> ou <kbd>;r</kbd> achar o componente pelo nome</li>
+			<li><kbd>gr</kbd> todas as references da prop/função (picker do snacks com preview)</li>
+			<li><kbd>LDR</kbd><kbd>cr</kbd> rename — o vtsls renomeia em todos os arquivos do projeto</li>
+			<li><kbd>gI</kbd> goToSourceDefinition — pula direto pro código-fonte do método herdado (não pro .d.ts!)</li>
+			<li><kbd>gy</kbd> ver o tipo inferido · <kbd>K</kbd> doc · <kbd>Ctrl-k</kbd> (insert) assinatura enquanto digita</li>
+			<li><kbd>LDR</kbd><kbd>f</kbd> formata (oxfmt se o projeto tem .oxfmtrc, senão prettier)</li>
+			<li><kbd>;e</kbd> diagnósticos (oxlint + eslint + vtsls juntos)</li>
+			<li><kbd>LDR</kbd><kbd>ca</kbd> code actions: "importar módulo", "extrair pra função"…</li>
+			<li><kbd>;g</kbd> lazygit → commit · <kbd>;h</kbd> ver os hunks antes de subir</li>
+		</ol>
+		<div class="tip"><b>Fluxo rápido de debugging:</b> <kbd>;r</kbd> grep pela mensagem de erro → <kbd>gr</kbd> onde a função é usada → <kbd>LDR</kbd><kbd>gb</kbd> quem mexeu nessa linha (blame) → <kbd>LDR</kbd><kbd>go</kbd> abrir a versão antiga do arquivo.</div>
+	</div>
+
+	<!-- ============ GIT ============ -->
+	<div class="wf wf-git">
+		<h3>
+			<svg viewBox="0 0 24 24" width="16" height="16" fill="none"><circle cx="6" cy="6" r="2.5" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="2.5" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="12" r="2.5" stroke="currentColor" stroke-width="2"/><path d="M6 8.5v7M8.2 7l7.3 3.6M8.2 17l7.3-3.6" stroke="currentColor" stroke-width="2"/></svg>
+			Git — review antes de push
+			<span class="wf-tag">lazygit + gitsigns</span>
+		</h3>
+		<p>Rotina de commit: ver o que mudou, commitar por hunk, revisar o diff.</p>
+		<ol>
+			<li><kbd>;g</kbd> abrir lazygit flutuante (o "T" do tmux integra junto — pres C-a pra menus do lazygit)</li>
+			<li>Fechar lazygit: os arquivos abrem na mesma janela (não em tab nova) — config <code>utils/lazygit.lua</code></li>
+			<li><kbd>LDR</kbd><kbd>gh</kbd> stage só o hunk sob o cursor (sem sair do arquivo)</li>
+			<li><kbd>LDR</kbd><kbd>gs</kbd> toggle stage do buffer inteiro</li>
+			<li><kbd>]c</kbd> / <kbd>[c</kbd> pular entre hunks modificados</li>
+			<li><kbd>LDR</kbd><kbd>dv</kbd> abrir o CodeDiff (explorer de mudanças com tree + stats)</li>
+			<li><kbd>LDR</kbd><kbd>dh</kbd> histórico do arquivo atual · <kbd>LDR</kbd><kbd>dH</kbd> do repo inteiro</li>
+			<li><kbd>LDR</kbd><kbd>gb</kbd> blame da linha atual · <kbd>LDR</kbd><kbd>go</kbd> abre a versão do commit</li>
+		</ol>
+		<div class="tip"><b>Nativo:</b> <kbd>:g//</kbd> lista linhas modificadas · <kbd>LDR</kbd><kbd>yf</kbd> copia o path com linha (colar no PR!</li>
+	</div>
+
+	<!-- ============ OIL day-use ============ -->
+	<div class="wf wf-gener">
+		<h3>
+			<svg viewBox="0 0 24 24" width="16" height="16" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+			Rotinas universais (qualquer linguagem)
+			<span class="wf-tag">vim nativo + snacks</span>
+		</h3>
+		<p>O "cinto de utilidades" que vale pra Go, TS, Lua, Bash — qualquer coisa.</p>
+		<ol>
+			<li><kbd>;r</kbd> grep ao vivo digita <code>TODO</code> e veja tudo pendente — <kbd>todo-comments</kbd> destaca em cores no código</li>
+			<li><kbd>[[</kbd> / <kbd>]]</kbd> pular entre references da palavra sob o cursor (LSP)</li>
+			<li><kbd>;c</kbd> árvore de incoming calls — quem chama essa função?</li>
+			<li><kbd>\\</kbd> buffers abertos, com <kbd>Ctrl-v</kbd> você "abre" já pulando pra janela se já estiver visível</li>
+			<li><kbd>;e</kbd> diagnósticos de todo o projeto · <kbd>Ctrl-j</kbd> pula pro próximo erro no buffer</li>
+			<li><kbd>LDR</kbd><kbd>cc</kbd> (visual) copia seleção já formatada como codeblock markdown — perfeito pra issue/PR</li>
+			<li><kbd>LDR</kbd><kbd>yf</kbd> copia path:linha — manda pro colega no chat "olha isso aqui"</li>
+			<li><kbd>LDR</kbd><kbd>bd</kbd> limpar buffers escondidos antes de abrir branch nova</li>
+			<li>Undo tree nativa: <kbd>u</kbd> undo, <kbd>Ctrl-r</kbd> redo, <kbd>:undolist</kbd> navega pontos</li>
+			<li><kbd>.</kbd> repete última edição — <kbd>ciw</kbd> numa palavra, <kbd>n</kbd>, <kbd>.</kbd> troca em todas</li>
+		</ol>
+		<div class="tip"><b>Combinação pimpa:</b> <kbd>*</kbd> (asterisco) busca a palavra sob o cursor → <kbd>cgn</kbd> troca a primeira → <kbd>n</kbd><kbd>.</kbd> repete nas próximas. É o "rename manual" instantâneo.</div>
+	</div>
+
+	<!-- ============ VIM nativo ============ -->
+	<div class="wf wf-vim">
+		<h3>
+			<svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 22V12M12 12l7.5-4.5" stroke="currentColor" stroke-width="2"/></svg>
+			Atalhos nativos do Vim que valem ouro
+			<span class="wf-tag">não precisa de plugin</span>
+		</h3>
+		<p>Esses já vêm no Vim/Neovim e complementam tudo acima.</p>
+		<ol>
+			<li><kbd>ciw</kbd> / <kbd>ci"</kbd> / <kbd>ci(</kbd> — troca dentro de word/aspas/parênteses</li>
+			<li><kbd>%</kbd> pula pro bracket/aspas par · <kbd>vi{</kbd> seleciona o bloco</li>
+			<li><kbd>Ctrl-o</kbd> / <kbd>Ctrl-i</kbd> — volta/avança na pilha de saltos (depois de vários <kbd>gd</kbd>s)</li>
+			<li><kbd>gf</kbd> abre o arquivo do path sob o cursor</li>
+			<li><kbd>*</kbd> / <kbd>#</kbd> busca a palavra sob o cursor pra frente/trás</li>
+			<li><kbd>J</kbd> junta linhas · <kbd>:m .+2</kbd> move linha · <kbd>:s/foo/bar/gc</kbd> confirma um-por-um</li>
+			<li><kbd>Ctrl-a</kbd> / <kbd>Ctrl-x</kbd> incrementa/decrementa número (na sua config é <kbd>+</kbd>/<kbd>-</kbd>)</li>
+			<li><kbd>/pattern</kbd> + <kbd>:%s//new/g</kbd> reusa a última busca no substitute</li>
+			<li><kbd>q:</kbd> histórico de comandos · <kbd>q/</kbd> histórico de buscas</li>
+			<li><kbd>g;g,</kbd> vai e volta nos pontos de edição recentes do buffer</li>
+		</ol>
+		<div class="tip"><b>Tmux combo:</b> splits do tmux + <kbd>Ctrl-h/j/k/l</kbd> atravessam painéis e janelas do nvim seamless (vim-tmux-navigator) — sem soltar o Ctrl você voa entre editor, terminal e lazygit.</div>
+	</div>
+</div>
+
+<footer>
+	Gerado a partir de <code>lua/kevenmario/plugins/keymaps.lua</code> + <code>config/keymaps.lua</code> · Tema Gruvbox · sem dependências
+</footer>
+
+</div>
+
+<script>
+// ============================================================
+// DATA — edite aqui para adicionar/atualizar atalhos
+// ============================================================
+const SECTIONS = [
+	{
+		id: "pickers", title: "Busca & Navegação", tool: "Snacks", cls: "s-pickers",
+		icon: `<svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#83a598" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="#83a598" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="11" r="1.2" fill="#83a598"/><circle cx="11" cy="11" r="1.2" fill="#83a598"/><circle cx="14" cy="11" r="1.2" fill="#83a598"/></svg>`,
+		items: [
+			{ keys: [";f"], desc: "Buscar arquivos (inclui hidden)" },
+			{ keys: [";r"], desc: "Grep ao vivo" },
+			{ keys: [";;"], desc: "Retomar último picker" },
+			{ keys: ["\\\\"], desc: "Listar buffers — pula pra janela já aberta" },
+			{ keys: [";e"], desc: "Diagnósticos (LSP + golangci-lint)" },
+			{ keys: [";c"], desc: "LSP incoming calls" },
+			{ keys: [";n"], desc: "Notificações" },
+			{ keys: [";g"], desc: "Lazygit flutuante" },
+			{ keys: [";h"], desc: "Git diff (hunks)" },
+			{ keys: ["[["], desc: "Referência anterior do word sob o cursor", mode: "n/t" },
+			{ keys: ["]]"], desc: "Próxima referência do word", mode: "n/t" },
+		],
+	},
+	{
+		id: "lsp", title: "LSP", tool: "gopls · vtsls", cls: "s-lsp",
+		icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 17l6-11 6 11" stroke="#8ec07c" stroke-width="2" stroke-linejoin="round"/><path d="M6.5 13h7" stroke="#8ec07c" stroke-width="2"/><circle cx="17.5" cy="14.5" r="4" stroke="#8ec07c" stroke-width="2"/></svg>`,
+		items: [
+			{ keys: ["gd"], desc: "Ir para definição" },
+			{ keys: ["gD"], desc: "Ir para declaração" },
+			{ keys: ["gr"], desc: "Referências" },
+			{ keys: ["gy"], desc: "Definição de tipo" },
+			{ keys: ["gI"], desc: "Implementação / goToSourceDefinition no TS" },
+			{ keys: ["K"], desc: "Hover — documentação" },
+			{ keys: ["gK"], desc: "Assinatura da função" },
+			{ keys: ["<C-k>"], desc: "Assinatura (insert mode)", mode: "ins" },
+			{ keys: ["<C-j>"], desc: "Pular para próximo diagnóstico" },
+			{ keys: ["<leader>ca"], desc: "Code action (quick fix)", mode: "n/x" },
+			{ keys: ["<leader>cr"], desc: "Renomear símbolo" },
+			{ keys: ["<leader>cR"], desc: "Renomear arquivo (LSP sync)", tool: "Snacks" },
+			{ keys: ["<leader>cl"], desc: "Lsp Info", tool: "Snacks" },
+			{ keys: ["<leader>f"], desc: "Formatar código", tool: "conform", mode: "n/x" },
+		],
+	},
+	{
+		id: "git", title: "Git", tool: "gitsigns", cls: "s-git",
+		icon: `<svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.5" stroke="#fe8019" stroke-width="2"/><circle cx="6" cy="18" r="2.5" stroke="#fe8019" stroke-width="2"/><circle cx="18" cy="12" r="2.5" stroke="#fe8019" stroke-width="2"/><path d="M6 8.5v7M8.2 7l7.3 3.6M8.2 17l7.3-3.6" stroke="#fe8019" stroke-width="2"/></svg>`,
+		items: [
+			{ keys: ["<leader>gb"], desc: "Blame da linha atual" },
+			{ keys: ["<leader>gB"], desc: "Blame do buffer inteiro" },
+			{ keys: ["<leader>gh"], desc: "Stage / unstage hunk" },
+			{ keys: ["<leader>gs"], desc: "Toggle stage do buffer" },
+			{ keys: ["<leader>go"], desc: "Abrir arquivo no commit da linha (via blame)" },
+		],
+	},
+	{
+		id: "diff", title: "Diff", tool: "CodeDiff · mini.diff", cls: "s-diff",
+		icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M7 8l-4 4 4 4M17 8l4 4-4 4" stroke="#d3869b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+		items: [
+			{ keys: ["<leader>dv"], desc: "Toggle CodeDiff (explorer lateral)" },
+			{ keys: ["<leader>dh"], desc: "Histórico do arquivo atual" },
+			{ keys: ["<leader>dH"], desc: "Histórico do repo inteiro" },
+			{ keys: ["<leader>gd"], desc: "Toggle mini.diff overlay", tool: "craftzdog/mini.diff" },
+			{ keys: ["]c"], desc: "Próximo hunk de diff" },
+			{ keys: ["[c"], desc: "Hunk anterior" },
+		],
+	},
+	{
+		id: "files", title: "Arquivos", tool: "oil.nvim", cls: "s-files",
+		icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 012-2h4l2 2.5h8a2 2 0 012 2V17a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke="#fabd2f" stroke-width="2" stroke-linejoin="round"/><path d="M3 11h18" stroke="#fabd2f" stroke-width="2"/></svg>`,
+		items: [
+			{ keys: ["sf"], desc: "Toggle file explorer (janela flutuante)" },
+			{ keys: ["-"], desc: "Subir um diretório (modo oil)" },
+			{ keys: ["h"], desc: "Diretório pai", tool: "oil", mode: "oil" },
+			{ keys: ["q"], desc: "Fechar explorer", tool: "oil", mode: "oil" },
+		],
+	},
+	{
+		id: "edit", title: "Edição & Registros", tool: "nativas", cls: "s-edit",
+		icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M14 5l5 5L8 21H3v-5L14 5z" stroke="#b8bb26" stroke-width="2" stroke-linejoin="round"/><path d="M12.5 6.5l5 5M4 16l1.5-1.5" stroke="#b8bb26" stroke-width="2" stroke-linecap="round"/></svg>`,
+		items: [
+			{ keys: ["<leader>p", "<leader>P"], desc: "Colar do registro 0 — não sobrescreve yank", mode: "normal" },
+			{ keys: ["<leader>p"], desc: "Colar sem sobrescrever", mode: "visual" },
+			{ keys: ["<leader>c", "<leader>C"], desc: "Change sem sujar registro" },
+			{ keys: ["<leader>d", "<leader>D"], desc: "Delete sem sujar registro" },
+			{ keys: ["+"], desc: "Incrementar número sob cursor" },
+			{ keys: ["-"], desc: "Decrementar número" },
+			{ keys: ["dw"], desc: "Apagar palavra para trás" },
+			{ keys: ["<C-a>"], desc: "Selecionar tudo" },
+			{ keys: ["<C-m>"], desc: "Jumplist — forward (equivale a C-i)" },
+		],
+	},
+	{
+		id: "win", title: "Janelas & Tabs", tool: "nativas", cls: "s-win",
+		icon: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="#fb4934" stroke-width="2"/><path d="M3 9h18M10 9v11" stroke="#fb4934" stroke-width="2"/></svg>`,
+		items: [
+			{ keys: ["te"], desc: "Nova tab" },
+			{ keys: ["<Tab>"], desc: "Próxima tab" },
+			{ keys: ["<S-Tab>"], desc: "Tab anterior" },
+			{ keys: ["ss"], desc: "Split horizontal" },
+			{ keys: ["sv"], desc: "Split vertical" },
+			{ keys: ["sh"], desc: "Focar janela à esquerda" },
+			{ keys: ["sk"], desc: "Focar janela acima" },
+			{ keys: ["sj"], desc: "Focar janela abaixo" },
+			{ keys: ["sl"], desc: "Focar janela à direita" },
+		],
+	},
+	{
+		id: "util", title: "Utilidades", tool: "kevenmario.utils", cls: "s-util",
+		icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M14 6a3.5 3.5 0 1 0 3.5 3.5H21v4h-2v-2H5v2H3v-4h3.5A3.5 3.5 0 0 0 10 6h4z" stroke="#bdae93" stroke-width="2" stroke-linejoin="round"/></svg>`,
+		items: [
+			{ keys: ["<leader>yf"], desc: "Copiar path relativo com número de linha" },
+			{ keys: ["<leader>yp"], desc: "Copiar path absoluto com linha" },
+			{ keys: ["<leader>cc"], desc: "Copiar seleção como codeblock markdown", mode: "visual" },
+			{ keys: ["<leader>j"], desc: "Abrir package.json em janela flutuante" },
+			{ keys: ["<leader>bd"], desc: "Fechar todos os buffers ocultos" },
+			{ keys: ["<leader>o"], desc: "Nova linha abaixo sem auto-indent" },
+		],
+	},
+	{
+		id: "cmp", title: "Autocomplete & Copilot", tool: "blink.cmp · copilot", cls: "s-cmp",
+		icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 20V9M9 20V4M14 20v-8M19 20V7" stroke="#8ec07c" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="16" r="4" stroke="#d3869b" stroke-width="2" fill="none"/></svg>`,
+		items: [
+			{ keys: ["<C-y>"], desc: "Aceitar sugestão do blink.cmp", mode: "insert" },
+			{ keys: ["<CR>"], desc: "Confirmar item (preset enter)", mode: "insert" },
+			{ keys: ["<C-l>"], desc: "Aceitar sugestão do Copilot", mode: "insert", tool: "copilot" },
+			{ keys: ["<M-l>"], desc: "Aceitar só a palavra do Copilot", mode: "insert", tool: "copilot" },
+			{ keys: ["<M-S-l>"], desc: "Aceitar só a linha", mode: "insert", tool: "copilot" },
+			{ keys: ["<M-]>"], desc: "Próxima sugestão do Copilot", mode: "insert", tool: "copilot" },
+			{ keys: ["<M-[>"], desc: "Sugestão anterior", mode: "insert", tool: "copilot" },
+			{ keys: ["<C-]>"], desc: "Dispensar sugestão do Copilot", mode: "insert", tool: "copilot" },
+		],
+	},
+];
+
+// ============================================================
+// RENDER
+// ============================================================
+function fmtKey(k) {
+	let s = k
+		.replace(/</g, "&lt;").replace(/>/g, "&gt;")
+		.replace(/&lt;(?:C|c)-(.+?)&gt;/g, '<span class="mod">C</span>-$1')
+		.replace(/&lt;(?:M|m)-(.+?)&gt;/g, '<span class="mod">M</span>-$1')
+		.replace(/&lt;(?:S|s)-(.+?)&gt;/g, '<span class="mod">S</span>-$1')
+		.replace(/&lt;leader&gt;/g, '<span class="mod">LDR</span>')
+		.replace(/&lt;Tab&gt;/g, '<span class="mod">TAB</span>')
+		.replace(/&lt;CR&gt;/g, '<span class="mod">⏎</span>');
+	return s;
+}
+const keyHtml = (keys) => keys.map((k) => `<kbd>${fmtKey(k)}</kbd>`).join("");
+
+const content = document.getElementById("content");
+let total = 0;
+for (const sec of SECTIONS) {
+	total += sec.items.length;
+	const cards = sec.items.map((it) => {
+		const toolSub = it.tool && it.tool !== sec.tool ? `<span class="tool-sub">via ${it.tool}</span>` : "";
+		const mode = it.mode ? `<span class="mode-pill">${it.mode}</span>` : "";
+		const searchStr = [it.keys.join(" "), it.desc, it.tool || "", sec.title, sec.tool]
+			.join(" ").toLowerCase().replace(/"/g, "");
+		return `<div class="card" data-search="${searchStr}">
+			<span class="keys">${keyHtml(it.keys)}</span>
+			<span class="desc">${it.desc}${toolSub}</span>
+			${mode}
+		</div>`;
+	}).join("");
+	content.insertAdjacentHTML("beforeend", `
+		<section class="${sec.cls}">
+			<div class="sec-head">
+				<span class="sec-icon">${sec.icon}</span>
+				<h2>${sec.title}</h2>
+				<span class="count">${sec.items.length}</span>
+				<span class="tool-badge">${sec.tool}</span>
+			</div>
+			<div class="grid">${cards}</div>
+		</section>`);
+}
+document.getElementById("count-total").textContent = total;
+
+// ============================================================
+// FILTER
+// ============================================================
+const input = document.getElementById("search");
+const norm = (s) => s.toLowerCase()
+	.replace(/</g, "").replace(/>/g, "")
+	.replace(/leader/g, "ldr").replace(/ctrl/g, "c")
+	.replace(/cmd|command/g, "c");
+let visible = total;
+input.addEventListener("input", () => {
+	const q = norm(input.value.trim());
+	visible = 0;
+	document.querySelectorAll(".card").forEach((card) => {
+		const match = !q || card.dataset.search.includes(q);
+		card.classList.toggle("hidden", !match);
+		if (match) visible++;
+	});
+	document.querySelectorAll("section").forEach((sec) => {
+		const any = sec.querySelectorAll(".card:not(.hidden)").length > 0;
+		sec.style.display = any ? "" : "none";
+	});
+	document.getElementById("no-results").style.display = visible === 0 ? "block" : "none";
+});
+input.addEventListener("keydown", (e) => {
+	if (e.key === "Escape") { input.value = ""; input.dispatchEvent(new Event("input")); input.blur(); }
+});
+
+// ============================================================
+// keycap press animation on click
+// ============================================================
+document.addEventListener("click", (e) => {
+	const kbd = e.target.closest("kbd");
+	if (kbd) {
+		kbd.classList.add("pressed");
+		setTimeout(() => kbd.classList.remove("pressed"), 180);
+	}
+});
+</script>
+</body>
+</html>
