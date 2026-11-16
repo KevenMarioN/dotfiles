@@ -1,14 +1,16 @@
-require("vim._core.ui2").enable({})
+if vim.loader then
+	vim.loader.enable()
+end
 
-require("config.options")
-require("config.globals")
-require("config.autocmds")
-require("config.keymaps")
-require("plugins.init")
-require("config.lsp")
-require("config.debugger")
+-- _G.dd = function(...)
+--     require("util.debug").dump(...)
+-- end
+-- vim.print = _G.dd
 
-require("gruvbox").setup()
-
-vim.o.background = "dark"
-vim.cmd.colorscheme("gruvbox")
+_G.Kevenmario = require("kevenmario.utils")
+require("kevenmario.config.options")
+require("kevenmario.config.keymaps")
+require("kevenmario.config.autocmds")
+require("kevenmario.config.commands")
+require("kevenmario.config.workarounds")
+require("kevenmario.plugins")

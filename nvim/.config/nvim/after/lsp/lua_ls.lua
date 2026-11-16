@@ -1,27 +1,54 @@
+---@type vim.lsp.Config
 return {
-  cmd = { 'lua-language-server' },
-  filetypes = { 'lua' },
-  root_markers = {
-    '.luarc.json',
-    '.luarc.jsonc',
-    '.luacheckrc',
-    '.stylua.toml',
-    'stylua.toml',
-    'selene.toml',
-    'selene.yml',
-    '.git',
-  },
-  settings = {
-    Lua = {
-      diagnostics = {
-        globals = { "vim" },
-      },
-      workspace = {
-        library = {
-          vim.fn.expand("$VIMRUNTIME/lua"),
-          vim.fn.expand("$XDG_CONFIG_HOME") .. "/nvim/lua",
-        }
-      }
-    }
-  }
+	single_file_support = true,
+	settings = {
+		Lua = {
+			workspace = {
+				checkThirdParty = false,
+				library = { vim.env.VIMRUNTIME },
+			},
+			misc = {
+				parameters = {
+					-- "--log-level=trace",
+				},
+			},
+			hint = {
+				enable = true,
+				setType = false,
+				paramType = true,
+				paramName = "Disable",
+				semicolon = "Disable",
+				arrayIndex = "Disable",
+			},
+			doc = {
+				privateName = { "^_" },
+			},
+			type = {
+				castNumberToInteger = true,
+			},
+			diagnostics = {
+				disable = { "incomplete-signature-doc", "trailing-space" },
+				-- enable = false,
+				groupSeverity = {
+					strong = "Warning",
+					strict = "Warning",
+				},
+				groupFileStatus = {
+					["ambiguity"] = "Opened",
+					["await"] = "Opened",
+					["codestyle"] = "None",
+					["duplicate"] = "Opened",
+					["global"] = "Opened",
+					["luadoc"] = "Opened",
+					["redefined"] = "Opened",
+					["strict"] = "Opened",
+					["strong"] = "Opened",
+					["type-check"] = "Opened",
+					["unbalanced"] = "Opened",
+					["unused"] = "Opened",
+				},
+				unusedLocalExclude = { "_*" },
+			},
+		},
+	},
 }
