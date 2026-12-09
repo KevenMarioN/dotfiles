@@ -9,7 +9,9 @@
   ignorecase = true
   precomposeunicode = true
 [pull]
-  rebase=true
+  # ff = only: a diverged pull fails loudly instead of rebasing local
+  # commits, which silently drops their SSH signatures.
+  ff = only
 
 [credential]
 	helper = store
@@ -21,3 +23,10 @@
 	name = KevenMarioN
 [commit]
 	gpgsign = true
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+[gpg "ssh"]
+	allowedSignersFile = /home/keven/.ssh/allowed_signers
