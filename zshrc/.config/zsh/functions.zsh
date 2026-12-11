@@ -36,5 +36,5 @@ dtouch() {
   touch "$1"
 }
 
-# TARS — autocomplete do projeto sola (remova este bloco se não quiser)
-[[ -f "$HOME/projects/tars/scripts/completions/sola.zsh" ]] && source "$HOME/projects/tars/scripts/completions/sola.zsh"
+# TARS — autocomplete do projeto tars (remova este bloco se não quiser)
+[[ -f "$HOME/projects/tars/scripts/completions/tars.zsh" ]] && source "$HOME/projects/tars/scripts/completions/tars.zsh"
