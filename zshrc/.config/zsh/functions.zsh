@@ -35,3 +35,6 @@ dtouch() {
   mkdir -p "$(dirname "$1")"
   touch "$1"
 }
+
+# TARS — autocomplete do projeto sola (remova este bloco se não quiser)
+[[ -f "$HOME/projects/tars/scripts/completions/sola.zsh" ]] && source "$HOME/projects/tars/scripts/completions/sola.zsh"

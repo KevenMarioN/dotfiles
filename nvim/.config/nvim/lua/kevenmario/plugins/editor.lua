@@ -98,7 +98,8 @@ require("gitlinker").setup()
 local oxfmtFormatter = { "oxfmt", "prettierd", "prettier", stop_after_first = true }
 require("conform").setup({
 	default_format_opts = {
-		timeout_ms = 3000,
+		-- sqlfluff (python) demora ~1.2s+ na primeira run; 500ms estourava
+		timeout_ms = 5000,
 		async = false,
 		quiet = false,
 		lsp_format = "fallback",
@@ -118,6 +119,7 @@ require("conform").setup({
 		["markdown.mdx"] = oxfmtFormatter,
 		lua = { "stylua" },
 		go = { "goimports", "gofmt" },
+		sql = { "sqlfluff" },
 		sh = { "shfmt" },
 		fish = { "fish_indent" },
 	},
@@ -128,13 +130,22 @@ require("conform").setup({
 			-- formatter list falls back to prettier.
 			require_cwd = true,
 		},
+		sqlfluff = {
+			-- Postgres dialect by default; override per-project with .sqlfluff.
+			-- Must keep "fix -" (format via stdin) and disable require_cwd,
+			-- otherwise conform marks the formatter as unavailable.
+			args = { "fix", "--dialect", "postgres", "-" },
+			require_cwd = false,
+		},
 	},
 	format_on_save = function(bufnr)
 		if vim.b[bufnr].disable_autoformat then
 			return
 		end
+		local ft = vim.bo[bufnr].filetype
 		return {
-			timeout_ms = 500,
+			-- sqlfluff: ~1.2s+ (python startup); 500ms causava timeout no save
+			timeout_ms = ft == "sql" and 5000 or 500,
 			lsp_fallback = true,
 		}
 	end,

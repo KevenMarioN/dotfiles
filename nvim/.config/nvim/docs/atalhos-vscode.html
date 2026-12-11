@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⌨️ Atalhos — Kevenmario · VSCodium</title>
+<style>
+	:root {
+		--bg: #282828;
+		--bg0-hard: #1d2021;
+		--bg0-soft: #32302f;
+		--bg1: #3c3836;
+		--bg2: #504945;
+		--fg: #ebdbb2;
+		--fg2: #d5c4a1;
+		--fg3: #bdae93;
+		--gray: #928374;
+		--red: #fb4934;
+		--orange: #fe8019;
+		--yellow: #fabd2f;
+		--green: #b8bb26;
+		--aqua: #8ec07c;
+		--blue: #83a598;
+		--purple: #d3869b;
+	}
+	* { margin: 0; padding: 0; box-sizing: border-box; }
+
+	body {
+		background: var(--bg);
+		background-image:
+			radial-gradient(ellipse 80% 50% at 50% -10%, rgba(131, 165, 152, 0.06), transparent),
+			linear-gradient(rgba(40, 40, 40, 0.95), rgba(40, 40, 40, 0.95));
+		color: var(--fg2);
+		font-family: ui-monospace, "JetBrains Mono", "Fira Code", "Cascadia Code", Menlo, monospace;
+		font-size: 15px;
+		line-height: 1.6;
+		min-height: 100vh;
+		padding: 2.5rem 1.25rem 5rem;
+	}
+	.wrap { max-width: 1150px; margin: 0 auto; }
+
+	/* ================= HEADER ================= */
+	header { text-align: center; margin-bottom: 3rem; }
+	.logo { display: inline-flex; align-items: center; gap: .8rem; }
+	.logo svg.mark { width: 44px; height: 44px; filter: drop-shadow(0 4px 12px rgba(131,165,152,.25)); }
+	header h1 {
+		font-size: 2.2rem; font-weight: 800; letter-spacing: -.03em;
+		color: var(--fg);
+		background: linear-gradient(120deg, var(--blue), var(--aqua) 40%, var(--yellow) 80%);
+		-webkit-background-clip: text; background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+	header .sub { margin-top: .4rem; color: var(--gray); font-size: .95rem; }
+	.stats {
+		display: inline-flex; gap: .6rem; margin-top: 1.4rem;
+		background: var(--bg0-soft); border: 1px solid var(--bg1);
+		padding: .35rem 1rem; border-radius: 99px;
+	}
+	.stats span { font-size: .78rem; color: var(--gray); display: inline-flex; align-items: center; gap: .4rem; }
+	.stats b { color: var(--yellow); font-size: .9rem; }
+	.stats .dot { width: 7px; height: 7px; border-radius: 99px; display: inline-block; }
+
+	/* ================= SEARCH ================= */
+	.search-wrap { max-width: 560px; margin: 0 auto 3.25rem; position: relative; }
+	.search {
+		display: flex; align-items: center; gap: .8rem;
+		background: var(--bg0-soft); border: 1px solid var(--bg1);
+		border-radius: 14px; padding: .8rem 1.2rem;
+		box-shadow: 0 8px 24px rgba(0,0,0,.25);
+		transition: border-color .25s, box-shadow .25s;
+	}
+	.search:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(131,165,152,.15), 0 8px 24px rgba(0,0,0,.3); }
+	.search svg { width: 18px; height: 18px; color: var(--gray); flex: none; }
+	.search input {
+		flex: 1; background: none; border: none; outline: none;
+		color: var(--fg); font: inherit; font-size: .95rem;
+	}
+	.search input::placeholder { color: var(--gray); }
+	.kbd-hint { font-size: .68rem; color: var(--gray); white-space: nowrap; }
+
+	.no-results {
+		display: none; text-align: center; color: var(--gray);
+		padding: 2.5rem 1rem; font-size: .9rem;
+	}
+	.no-results svg { width: 38px; height: 38px; margin-bottom: .6rem; opacity: .6; }
+	.no-results > div { display: flex; justify-content: center; }
+
+	/* ================= SECTIONS ================= */
+	section { margin-bottom: 2.6rem; }
+	section h2 {
+		display: flex; align-items: center; gap: .6rem;
+		font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em;
+		color: var(--fg); margin-bottom: 1rem;
+		padding-bottom: .55rem; border-bottom: 1px solid var(--bg1);
+	}
+	section h2 .n { font-size: .7rem; font-weight: 600; color: var(--gray); letter-spacing: .05em; }
+	section h2 svg { width: 19px; height: 19px; color: var(--accent, var(--blue)); flex: none; }
+	section h2 .ctx { margin-left: auto; font-size: .7rem; font-weight: 500; color: var(--gray); }
+
+	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: .7rem; }
+
+	.card {
+		display: flex; align-items: center; gap: 1rem;
+		background: var(--bg0-soft); border: 1px solid var(--bg1);
+		border-left: 3px solid var(--accent, var(--blue));
+		border-radius: 10px; padding: .7rem 1rem;
+	}
+	.card .keys { display: flex; flex-wrap: wrap; gap: .3rem; flex: none; max-width: 45%; }
+	kbd {
+		display: inline-block; background: var(--bg2);
+		border: 1px solid var(--bg2); border-bottom-width: 3px;
+		border-radius: 7px; padding: .18rem .55rem;
+		font-family: inherit; font-size: .78rem; font-weight: 600;
+		color: var(--fg); white-space: nowrap;
+	}
+	.card .what { font-size: .85rem; color: var(--fg2); line-height: 1.45; }
+	.card .what small { display: block; color: var(--gray); font-size: .72rem; margin-top: .15rem; }
+	.mode-pill {
+		margin-left: auto; flex: none;
+		font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+		color: var(--bg); background: var(--accent, var(--blue));
+		padding: .16rem .55rem; border-radius: 99px;
+	}
+
+	footer { text-align: center; margin-top: 3.5rem; color: var(--gray); font-size: .75rem; }
+	footer code {
+		color: var(--fg3); background: var(--bg1);
+		padding: .12rem .45rem; border-radius: 6px; font-size: .72rem;
+	}
+
+	/* accent per-section */
+	.s-nav     { --accent: var(--blue); }
+	.s-term    { --accent: var(--orange); }
+	.s-expl    { --accent: var(--yellow); }
+	.s-lsp     { --accent: var(--aqua); }
+	.s-glob    { --accent: var(--purple); }
+	.s-tab    { --accent: var(--red); }
+	.s-passth  { --accent: var(--red); }
+
+	@media (max-width: 640px) {
+		body { padding: 1.5rem 1rem 3rem; }
+		header h1 { font-size: 1.6rem; }
+		.card { flex-direction: column; align-items: flex-start; gap: .55rem; }
+		.card .keys { max-width: 100%; }
+		.mode-pill { margin-left: 0; }
+	}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+	<span class="logo">
+		<svg class="mark" viewBox="0 0 48 48" fill="none">
+			<rect x="4" y="10" width="40" height="28" rx="5" stroke="#83a598" stroke-width="2.5"/>
+			<path d="M14 19h20M14 25h14M14 31h8" stroke="#8ec07c" stroke-width="2.5" stroke-linecap="round"/>
+			<circle cx="36" cy="31" r="2.4" fill="#fe8019"/>
+		</svg>
+		<h1>Kevenmario · VSCodium</h1>
+	</span>
+	<p class="sub">Atalhos do keybindings.json + vscode-neovim — use a busca para filtrar ⤵</p>
+	<div class="stats">
+		<span><b id="count-total">0</b> atalhos</span>
+		<span>·</span>
+		<span><span class="dot" style="background:var(--blue)"></span>Nav</span>
+		<span><span class="dot" style="background:var(--orange)"></span>Terminal</span>
+		<span><span class="dot" style="background:var(--yellow)"></span>Explorer</span>
+		<span><span class="dot" style="background:var(--aqua)"></span>LSP</span>
+	</div>
+</header>
+
+<div class="search-wrap">
+	<div class="search">
+		<svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+		<input type="text" id="search" placeholder="Buscar atalho… (ex: terminal, definition, explorer, quickfix)">
+		<span class="kbd-hint">ESC limpa</span>
+	</div>
+</div>
+
+<div class="no-results" id="no-results">
+	<div>
+		<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M9 10.5c0-1 .8-1.7 1.8-1.5.7.1 1.2.8 1.2 1.5 0 1.3-1.5 1.5-1.5 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="11.7" cy="16.6" r=".5" fill="currentColor"/></svg>
+	</div>
+	Nenhum atalho encontrado. Tente outro termo.
+</div>
+
+<div id="content"></div>
+
+<footer>
+	Fontes: <code>~/.config/VSCodium/User/keybindings.json</code> · <code>~/dotfiles/nvim/.config/nvim/init.lua</code>
+</footer>
+
+</div>
+
+<script>
+// data: [section, key, description, mode/context]
+const DATA = [
+	// === NAVEGAÇÃO WORKBENCH ===
+	["nav", "ctrl+h", "Ir para a sidebar (a partir do editor)", "normal"],
+	["nav", "ctrl+j", "Ir para o terminal (a partir do editor)", "normal"],
+	["nav", "ctrl+k", "Grupo de editor acima", "normal"],
+	["nav", "ctrl+l", "Grupo de editor à direita", "normal"],
+	["nav", "ctrl+k · ctrl+l", "Voltar ao editor (a partir do terminal)", "terminal"],
+	["nav", "ctrl+h", "Ir para a sidebar (a partir do terminal)", "terminal"],
+	["nav", "ctrl+l · ctrl+k", "Voltar ao editor (a partir da sidebar)", "sidebar"],
+	["nav", "ctrl+j", "Ir para o terminal (a partir da sidebar)", "sidebar"],
+	["nav", "ctrl+k", "Voltar ao editor (a partir do painel inferior)", "painel"],
+	["nav", "ctrl+h", "Ir para a sidebar (a partir do painel inferior)", "painel"],
+
+	// === TERMINAL ===
+	["term", "ctrl+;", "Alternar terminal (toggle)", "qualquer"],
+	["term", "ctrl+shift+;", "Novo terminal", "qualquer"],
+	["term", "ctrl+n", "Próximo terminal", "terminal"],
+	["term", "ctrl+p", "Terminal anterior", "terminal"],
+
+	// === EXPLORER ===
+	["expl", "ctrl+shift+e", "Abrir/fechar explorer", "qualquer"],
+	["expl", "ctrl+j", "Descer na árvore de arquivos", "explorer"],
+	["expl", "ctrl+k", "Subir na árvore de arquivos", "explorer"],
+	["expl", "ctrl+l", "Expandir/abrir item", "explorer"],
+	["expl", "ctrl+h", "Voltar ao editor (a partir do explorer)", "explorer"],
+	["expl", "ctrl+shift+l", "Voltar ao editor (a partir do explorer)", "explorer"],
+	["expl", "ctrl+n", "Novo arquivo", "explorer"],
+	["expl", "ctrl+shift+n", "Nova pasta", "explorer"],
+	["expl", "ctrl+x", "Recortar (cut)", "explorer"],
+	["expl", "ctrl+c", "Copiar", "explorer"],
+	["expl", "ctrl+v", "Colar (em pasta)", "explorer"],
+
+	// === LSP / CÓDIGO (via init.lua → vscode.action) ===
+	["lsp", "gd", "Ir para a definição", "normal"],
+	["lsp", "gr", "Referências", "normal"],
+	["lsp", "gy", "Definição de tipo", "normal"],
+	["lsp", "K", "Hover", "normal"],
+	["lsp", "<leader>rn", "Renomear símbolo", "normal"],
+	["lsp", "<leader>ca", "Code action / quickfix", "normal"],
+	["lsp", "]d", "Próximo problema/diagnóstico", "normal"],
+	["lsp", "[d", "Problema anterior", "normal"],
+	["lsp", "<leader>d", "Painel de Problemas", "normal"],
+	["lsp", "<leader>o", "Símbolos no arquivo (outline)", "normal"],
+	["lsp", "<leader>;", "Alternar terminal", "normal"],
+
+	// === GLOBAIS ===
+	["glob", "ctrl+p", "Quick Open (abrir arquivos)", "qualquer"],
+	["glob", "ctrl+shift+f", "Busca global em arquivos", "qualquer"],
+	["glob", "ctrl+shift+p", "Paleta de comandos", "qualquer"],
+	["glob", "ctrl+shift+m", "Painel de Problemas", "qualquer"],
+	["glob", "<leader>f", "Quick Open (via nvim)", "normal"],
+	["glob", "<leader>sf", "Busca global (via nvim)", "normal"],
+	["glob", "<leader>e", "Explorer (via nvim)", "normal"],
+	["glob", "<leader>p", "Paleta de comandos (via nvim)", "normal"],
+
+	// === GLOBAIS EXTRA ===
+	["glob", "ctrl+shift+b", "Esconder/mostrar a sidebar principal (onde fica o Zoo)", "qualquer"],
+	["glob", "ctrl+shift+b", "Esconder/mostrar a sidebar secundária (auxiliary)", "aux"],
+	["glob", "ctrl+shift+o", "Símbolos no arquivo (outline)", "normal"],
+	["glob", "/", "Busca no arquivo atual (vim: / n N *)", "normal"],
+
+	// === ARQUIVOS ABERTOS (tabs do editor) ===
+	["tab", "ctrl+tab", "Próximo arquivo aberto", "qualquer"],
+	["tab", "ctrl+shift+tab", "Arquivo aberto anterior", "qualquer"],
+	["tab", "ctrl+e", "Lista de arquivos abertos (mais recentes primeiro)", "qualquer"],
+	["tab", "ctrl+shift+w", "Fechar arquivo atual", "qualquer"],
+
+	// === PASS-THROUGH (removidos para o neovim ter prioridade) ===
+	["passth", "ctrl+f", "removido — busca vim/VSCode do editor", "—"],
+	["passth", "ctrl+d", "removido — não rouba do nvim", "—"],
+	["passth", "ctrl+g", "removido — goto line é do nvim", "—"],
+];
+
+const SECTIONS = {
+	nav:    { title: "Navegação do Workbench", num: "01", ctx: "ctrl+h/j/k/l por contexto", icon: '<path d="M4 4h7v7H4zM13 13h7v7h-7z" stroke="currentColor" stroke-width="2"/><path d="M11 11l2 2" stroke="currentColor" stroke-width="2"/>' },
+	term:   { title: "Terminal", num: "02", ctx: "", icon: '<rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 12l3 2.5L7 17M12 17h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' },
+	expl:   { title: "Explorer / Sidebar", num: "03", ctx: "", icon: '<path d="M14 4H5v16h14V9l-5-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 4v5h5M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
+	lsp:    { title: "Código · LSP (init.lua)", num: "04", ctx: "via vscode.action", icon: '<path d="M6 8l-4 4 4 4M18 8l4 4-4 4M14 4l-4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' },
+	glob:   { title: "Globais", num: "05", ctx: "funcionam em qualquer contexto", icon: '<circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
+	tab:    { title: "Arquivos Abertos", num: "06", ctx: "", icon: '<path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="2"/><path d="M7 10h5M14 10h3M7 14h3M12 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
+	passth: { title: "Pass-through (removidos)", num: "06", ctx: "liberados para o neovim", icon: '<path d="M5 12h14M5 12l4-4M5 12l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' },
+};
+
+const content = document.getElementById("content");
+let html = "";
+for (const [sec, meta] of Object.entries(SECTIONS)) {
+	const items = DATA.filter(d => d[0] === sec);
+	if (!items.length) continue;
+	html += `<section class="s-${sec}">
+		<h2><svg viewBox="0 0 24 24" fill="none">${meta.icon}</svg>${meta.title} <span class="n">${meta.num}</span>${meta.ctx ? `<span class="ctx">${meta.ctx}</span>` : ""}</h2>
+		<div class="grid">
+		${items.map(([_, key, what, mode]) => `
+			<div class="card" data-search="${(key + " " + what + " " + mode).toLowerCase()}">
+				<div class="keys">${key.split("·").map(k => `<kbd>${k.trim()}</kbd>`).join("")}</div>
+				<div class="what">${what}</div>
+				<span class="mode-pill">${mode}</span>
+			</div>`).join("")}
+		</div></section>`;
+}
+content.innerHTML = html;
+
+// contagem
+document.getElementById("count-total").textContent = DATA.filter(d => d[0] !== "passth").length;
+
+// busca
+const search = document.getElementById("search");
+const noResults = document.getElementById("no-results");
+function filter() {
+	const q = search.value.trim().toLowerCase();
+	let visible = 0;
+	document.querySelectorAll(".card").forEach(card => {
+		const match = !q || card.dataset.search.includes(q);
+		card.style.display = match ? "" : "none";
+		if (match) visible++;
+	});
+	document.querySelectorAll("section").forEach(sec => {
+		const any = [...sec.querySelectorAll(".card")].some(c => c.style.display !== "none");
+		sec.style.display = any ? "" : "none";
+	});
+	noResults.style.display = visible ? "none" : "block";
+}
+search.addEventListener("input", filter);
+search.addEventListener("keydown", e => { if (e.key === "Escape") { search.value = ""; filter(); } });
+</script>
+</body>
+</html>

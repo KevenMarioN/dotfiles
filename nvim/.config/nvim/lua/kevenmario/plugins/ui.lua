@@ -27,6 +27,16 @@ require("snacks").setup({
 	scroll = { enabled = false },
 	picker = {
 		enabled = true,
+		win = {
+			input = {
+				keys = {
+					-- Tab/S-Tab só navegam (não marcam seleção, senão o <CR>
+					-- abre os itens marcados em vez do item sob o cursor)
+					["<Tab>"] = { "list_down", mode = { "n", "i" } },
+					["<S-Tab>"] = { "list_up", mode = { "n", "i" } },
+				},
+			},
+		},
 		sources = {
 			files = { hidden = true },
 			grep = { hidden = true },

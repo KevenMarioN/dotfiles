@@ -18,6 +18,8 @@ require("mason-tool-installer").setup({
 		"rust-analyzer",
 		"gopls",
 		"golangci-lint",
+		"goimports",
+		"sqlfluff",
 	},
 	auto_update = false,
 	run_on_start = true,
@@ -49,6 +51,7 @@ vim.lsp.enable({
 
 require("lint").linters_by_ft = {
 	go = { "golangcilint" },
+	sql = { "sqlfluff" },
 }
 
 vim.api.nvim_create_autocmd({ "BufWritePost", "BufEnter", "InsertLeave" }, {
